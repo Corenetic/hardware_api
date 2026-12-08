@@ -1,20 +1,19 @@
 # Monte02 API
 
-[Monte02 CommandLine](https://corenetic.feishu.cn/wiki/AgnbwG4q3inAwdkKxU6cLTVqn6G)
 
 工控机、AGX安装hardware\_api客户端\(支持的操作系统：`ubuntu`，agx\&x86默认已经全局安装对应版本）：
 
 **方式1（推荐）：python、c\+\+**
 
-- 先配置deb仓库【稳定版】：https://deb\.corenetic\.ai/help
+- 先配置deb仓库【稳定版】：[https://deb.yuanluo.cloud/help](https://debhub.yuanluo.cloud/index.html)
 
 - 安装最新正式版本  `apt install corenetic-robot-hardware-api`
 
-- 或者安装指定版本  `apt install corenetic-robot-hardware-api=2.2.6`
+- 或者安装指定版本  `apt install corenetic-robot-hardware-api=2.3.0`
 
 > 默认安装目录：`/opt/corenetic/lib`
 > 
-> - C\+\+开发
+> - C++开发
 > 
 >     - so: `export LD_LIBRARY_PATH=/opt/corenetic/lib:${LD_LIBRARY_PATH}`
 > 
@@ -44,7 +43,10 @@ pip show robot-hardware-api
 ```
 
 ```Bash
-python3 -c "from RobotLib import Robot; robot = Robot('192.168.11.3:50051', 'my_app_name', ''); succ, pose = robot.get_arm_position(1); print(f'成功获取末端位姿：{pose}' if succ else '获取失败')"
+python3 -c "from RobotLib import Robot;
+robot = Robot('192.168.11.3:50051', 'my_app_name', '');
+succ, pose = robot.get_arm_position(1);
+print(f'成功获取末端位姿：{pose}' if succ else '获取失败')"
 ```
 
 
